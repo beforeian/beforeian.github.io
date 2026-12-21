@@ -236,6 +236,12 @@
   }
   .site-nav a:hover { background: var(--brand-soft); color: var(--brand); }
 
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  #guides, #method { scroll-margin-top: 84px; }
+
   /* ---------- Hero ---------- */
   .hero {
     padding: 68px 0 36px;
@@ -272,11 +278,18 @@
   }
 
   /* ---------- Principles ---------- */
+  .method { margin-top: 36px; }
+  .method__title {
+    font-size: 1.04rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink-2);
+  }
   .principles {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
-    margin-top: 34px;
+    margin-top: 14px;
   }
   .principle {
     background: var(--surface);
@@ -296,7 +309,7 @@
     font-size: .82rem;
     font-weight: 800;
   }
-  .principle h2 {
+  .principle h3 {
     margin-top: 12px;
     font-size: 1.03rem;
     letter-spacing: -0.02em;
@@ -333,7 +346,7 @@
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
   }
-  .guide-card + .guide-card { margin-top: 22px; }
+  .guide-list { display: grid; gap: 22px; }
   .guide-card__body {
     padding: 30px 30px 32px;
     display: flex;
@@ -425,6 +438,92 @@
     background: linear-gradient(120deg, rgba(11, 46, 79, .32), rgba(11, 46, 79, 0) 55%);
   }
 
+  /* ---------- Guide search & filter ---------- */
+  .guide-filter {
+    margin-bottom: 22px;
+    padding: 16px 18px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .guide-search { position: relative; display: flex; align-items: center; }
+  .guide-search__icon {
+    position: absolute; left: 14px;
+    display: inline-flex; color: var(--ink-3); pointer-events: none;
+  }
+  .guide-search input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 46px 0 42px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: .98rem;
+    letter-spacing: -0.01em;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .guide-search input::placeholder { color: var(--ink-3); }
+  .guide-search input:focus {
+    outline: none;
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent);
+    background: var(--surface);
+  }
+  .guide-search input::-webkit-search-cancel-button { display: none; }
+  .guide-search__clear {
+    position: absolute; right: 8px;
+    width: 34px; height: 34px;
+    display: inline-grid; place-items: center;
+    border: 0; border-radius: 50%;
+    background: transparent; color: var(--ink-3);
+    font-size: 1.3rem; line-height: 1; cursor: pointer;
+  }
+  .guide-search__clear:hover { background: var(--brand-soft); color: var(--brand); }
+  .guide-search__clear[hidden] { display: none; }
+
+  .guide-filter__cats {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .filter-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 38px; padding: 0 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font: inherit; font-size: .9rem; font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .filter-chip:hover { border-color: var(--brand); color: var(--brand); }
+  .filter-chip.is-active {
+    background: var(--strip-bg); border-color: var(--strip-bg); color: var(--strip-ink);
+  }
+  .guide-filter__status {
+    margin-left: auto;
+    color: var(--ink-3); font-size: .86rem; white-space: nowrap;
+  }
+  .guide-card[hidden] { display: none; }
+  .guide-empty {
+    padding: 44px 20px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    color: var(--ink-3);
+    font-size: .95rem;
+  }
+  .guide-empty strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 1.05rem; letter-spacing: -0.02em; }
+  .guide-empty[hidden] { display: none; }
+  .guide-empty .filter-chip { margin-top: 14px; }
+
   /* ---------- Note ---------- */
   .note {
     margin-top: 22px;
@@ -476,7 +575,9 @@
   .tools-banner .btn { margin-top: 0; flex: none; }
 
   @media (max-width: 760px) {
-    .site-nav { display: none; }
+    .site-header__inner { flex-wrap: wrap; min-height: 0; padding: 8px 0 2px; row-gap: 2px; }
+    .site-nav { width: 100%; margin-left: 0; overflow-x: auto; }
+    .site-nav a { padding: 8px 10px; font-size: .9rem; }
     .tools-banner { padding: 22px 20px; }
     .tools-banner .btn { width: 100%; }
     .hero { padding: 44px 0 24px; }
@@ -484,6 +585,9 @@
     .guide-card { grid-template-columns: 1fr; }
     .guide-card__media { min-height: 170px; order: -1; }
     .guide-card__body { padding: 24px 20px 26px; }
+    .guide-filter { padding: 14px 14px 16px; }
+    .guide-filter__status { width: 100%; margin-left: 0; }
+    #guides, #method { scroll-margin-top: 112px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -504,12 +608,9 @@
       <span class="brand__name">결제 <em>전에</em></span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="#guides">가이드</a>
-      <a href="https://beforeian.github.io/Before_buy/">1탄 비데 비교</a>
-      <a href="https://beforeian.github.io/Before_buy/humidifier/">2탄 가습기 비교</a>
-      <a href="https://beforeian.github.io/Before_buy/heater/">3탄 난방 히터 비교</a>
-      <a href="https://beforeian.github.io/Before_buy/airpurifier/">4탄 공기청정기 비교</a>
-      <a href="https://beforeian.github.io/Before_buy/tools/">계산기</a>
+      <a href="#guides">전체 가이드</a>
+      <a href="https://beforeian.github.io/Before_buy/tools/">무료 계산기</a>
+      <a href="#method">비교 기준</a>
     </nav>
   </div>
 </header>
@@ -523,32 +624,54 @@
       스펙표에 잘 보이지 않는 차이, 실제 구매자 후기의 불만, 매달 나가는 전기요금까지 확인하고 결정할 수 있게 돕습니다.
     </p>
 
-    <div class="principles" aria-label="결제 전에가 정리하는 것">
-      <article class="principle">
-        <span class="principle__no" aria-hidden="true">1</span>
-        <h2>스펙표에 안 보이는 차이</h2>
-        <p>상품명에 똑같이 적힌 ‘방수’도 기준이 다릅니다. 실제 본체·조작부 기준으로 다시 비교합니다.</p>
-      </article>
-      <article class="principle">
-        <span class="principle__no" aria-hidden="true">2</span>
-        <h2>후기 불만, 낮은 별점부터</h2>
-        <p>잘 안 보이는 불편은 구매자 후기에서 갈립니다. 낮은 별점에 반복되는 불만을 모아 모델별로 짚어 드립니다.</p>
-      </article>
-      <article class="principle">
-        <span class="principle__no" aria-hidden="true">3</span>
-        <h2>매달 나가는 비용까지</h2>
-        <p>가격 차이만 보지 않고 하루 사용 시간으로 월 전기요금 차이를 바로 계산해 봅니다.</p>
-      </article>
-    </div>
+    <section class="method" id="method" aria-labelledby="methodTitle">
+      <h2 class="method__title" id="methodTitle">결제 전에의 비교 기준</h2>
+      <div class="principles">
+        <article class="principle">
+          <span class="principle__no" aria-hidden="true">1</span>
+          <h3>스펙표에 안 보이는 차이</h3>
+          <p>상품명에 똑같이 적힌 ‘방수’도 기준이 다릅니다. 실제 본체·조작부 기준으로 다시 비교합니다.</p>
+        </article>
+        <article class="principle">
+          <span class="principle__no" aria-hidden="true">2</span>
+          <h3>후기 불만, 낮은 별점부터</h3>
+          <p>잘 안 보이는 불편은 구매자 후기에서 갈립니다. 낮은 별점에 반복되는 불만을 모아 모델별로 짚어 드립니다.</p>
+        </article>
+        <article class="principle">
+          <span class="principle__no" aria-hidden="true">3</span>
+          <h3>매달 나가는 비용까지</h3>
+          <p>가격 차이만 보지 않고 하루 사용 시간으로 월 전기요금 차이를 바로 계산해 봅니다.</p>
+        </article>
+      </div>
+    </section>
   </section>
 
   <section class="guides wrap" id="guides" aria-labelledby="guidesTitle">
     <div class="section-head">
       <h2 id="guidesTitle">지금 읽을 수 있는 가이드</h2>
-      <p>네 편의 가이드와 무료 계산기 3종이 올라와 있어요.</p>
+      <p>비교 가이드와 무료 계산기 3종을 모았습니다.</p>
     </div>
 
-    <article class="guide-card" aria-labelledby="guide1Title">
+    <div class="guide-filter">
+      <div class="guide-search" role="search" aria-label="가이드 검색">
+        <span class="guide-search__icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="18" height="18"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 13.2L17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <label class="sr-only" for="guideSearch">가이드 검색</label>
+        <input id="guideSearch" type="search" placeholder="제품·모델명·키워드로 찾아보세요 (예: 비데, 샤오미, 전기세)" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="guide-search__clear" id="guideSearchClear" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+      <div class="guide-filter__cats" role="group" aria-label="카테고리 필터">
+        <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" class="filter-chip" data-filter="heating" aria-pressed="false">난방·계절</button>
+        <button type="button" class="filter-chip" data-filter="cleaning" aria-pressed="false">청정·청소</button>
+        <button type="button" class="filter-chip" data-filter="living" aria-pressed="false">주방·생활</button>
+        <p class="guide-filter__status" id="guideStatus" role="status" aria-live="polite">가이드 4편</p>
+      </div>
+    </div>
+
+    <div class="guide-list" id="guideList">
+    <article class="guide-card" data-category="living" data-keywords="비데 대림바스 DDS-S1550AI DDS-S1550A DDS-S230A DDS-S23OA 방수 좌욕 살균 직수 순간온수 도기 유로관 자동살균 욕실 전기세 전기요금" aria-labelledby="guide1Title">
       <div class="guide-card__body">
         <div class="guide-card__tags">
           <span class="tag tag--ep">1탄</span>
@@ -576,7 +699,7 @@
       </div>
     </article>
 
-    <article class="guide-card" aria-labelledby="guide2Title">
+    <article class="guide-card" data-category="heating" data-keywords="가습기 홈플래닛 RD210 듀플렉스 DP-XB40SH 초음파 가열식 물탱크 세척 소비전력 겨울 건조 실내습도 전기세 전기요금" aria-labelledby="guide2Title">
       <div class="guide-card__body">
         <div class="guide-card__tags">
           <span class="tag tag--ep">2탄</span>
@@ -604,7 +727,7 @@
       </div>
     </article>
 
-    <article class="guide-card" aria-labelledby="guide3Title">
+    <article class="guide-card" data-category="heating" data-keywords="히터 난방 온풍기 세라믹 복사 히터 보조난방 홈플래닛 DQ2133R NDFKB2401 겨울 전기세 전기요금" aria-labelledby="guide3Title">
       <div class="guide-card__body">
         <div class="guide-card__tags">
           <span class="tag tag--ep">3탄</span>
@@ -632,7 +755,7 @@
       </div>
     </article>
 
-    <article class="guide-card" aria-labelledby="guide4Title">
+    <article class="guide-card" data-category="cleaning" data-keywords="공기청정기 샤오미 4 컴팩트 AC-M18-SC 삼성 블루스카이 3100 AP70F03102RTD 필터 헤파 미세먼지 냄새 겨울 사용면적 전기세 전기요금" aria-labelledby="guide4Title">
       <div class="guide-card__body">
         <div class="guide-card__tags">
           <span class="tag tag--ep">4탄</span>
@@ -659,6 +782,13 @@
         <img src="https://beforeian.github.io/Before_buy/airpurifier/airpurifier-ambiance-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
       </div>
     </article>
+    </div>
+
+    <div class="guide-empty" id="guideEmpty" hidden>
+      <strong>조건에 맞는 가이드가 없습니다.</strong>
+      다른 검색어를 입력하거나 카테고리를 ‘전체’로 바꿔 보세요.
+      <div><button type="button" class="filter-chip" id="guideReset">검색 조건 초기화</button></div>
+    </div>
 
     <aside class="tools-banner" aria-labelledby="toolsTitle">
       <div class="tools-banner__body">
@@ -694,5 +824,77 @@
     <p class="site-footer__copy">© 2026 결제 전에 · 가격과 스펙은 작성 시점 기준이며 구매 전 판매 페이지에서 다시 확인하세요.</p>
   </div>
 </footer>
+<script>
+(function () {
+  var input = document.getElementById('guideSearch');
+  var clearBtn = document.getElementById('guideSearchClear');
+  var status = document.getElementById('guideStatus');
+  var empty = document.getElementById('guideEmpty');
+  var resetBtn = document.getElementById('guideReset');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip[data-filter]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#guideList .guide-card'));
+  if (!input || !cards.length) return;
+  var activeCat = 'all';
+
+  function norm(s) {
+    return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  cards.forEach(function (card) {
+    var text = (card.textContent || '') + ' ' + (card.getAttribute('data-keywords') || '');
+    card._hay = norm(text);
+  });
+
+  function setChipState(cat) {
+    chips.forEach(function (chip) {
+      var on = chip.getAttribute('data-filter') === cat;
+      chip.classList.toggle('is-active', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function apply() {
+    var tokens = norm(input.value).split(' ').filter(Boolean);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var catOk = activeCat === 'all' || card.getAttribute('data-category') === activeCat;
+      var textOk = tokens.every(function (t) { return card._hay.indexOf(t) !== -1; });
+      var show = catOk && textOk;
+      card.hidden = !show;
+      if (show) shown++;
+    });
+    empty.hidden = shown !== 0;
+    clearBtn.hidden = input.value.length === 0;
+    if (tokens.length === 0 && activeCat === 'all') {
+      status.textContent = '가이드 ' + cards.length + '편';
+    } else {
+      status.textContent = '조건에 맞는 가이드 ' + shown + '편';
+    }
+  }
+
+  input.addEventListener('input', apply);
+  clearBtn.addEventListener('click', function () {
+    input.value = '';
+    apply();
+    input.focus();
+  });
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      activeCat = chip.getAttribute('data-filter') || 'all';
+      setChipState(activeCat);
+      apply();
+    });
+  });
+  resetBtn.addEventListener('click', function () {
+    input.value = '';
+    activeCat = 'all';
+    setChipState('all');
+    apply();
+    input.focus();
+  });
+
+  apply();
+})();
+</script>
 </body>
 </html>
